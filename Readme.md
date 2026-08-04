@@ -34,23 +34,7 @@ you could say, access text and memo fields properties is converted to psql types
 
 
 
-#### Relations and origid example
-```sql
-alter table contra_acc_patterns add column account int;
-```
+#### Relations and origid
 
-```sql
-UPDATE contra_acc_patterns
-SET account = (
-    SELECT id
-    FROM account
-    WHERE account.origid = contra_acc_patterns.konto
-);
-```
-#### fix relations thoughts
-File fixrelations.js outputs markdown. It illustrates together with a2pg.jpg how foreign keys can be changed from relate to origid to relate to id. Make the info by:
-```markdown
-$ ./fixRelations.js >fixRelations.md
-```
-
+two script can help til change foreign keys fom origid to id, fixRelations.js for all tables, and origid-to-id.js for a single table - they both just outputs text.
 
